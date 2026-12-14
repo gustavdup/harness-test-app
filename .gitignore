@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+
+# Front-end packages (restored by yarn, not committed)
+node_modules/
+src/HarnessSample.Web.Mvc/wwwroot/libs/
+
+# Logs
+App_Data/Logs/
+*.log
