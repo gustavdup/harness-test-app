@@ -23,7 +23,49 @@
 #   suppressed in a project file. This file is the one place for exceptions.
 version: 1
 
-suppressions: []
+suppressions:
+  - id: EX-2026-001
+    check: PR-01
+    finding: GHSA-rvv3-g6hj-g44x
+    nuget_advisory_url: https://github.com/advisories/GHSA-rvv3-g6hj-g44x
+    severity: high
+    reason: AutoMapper 14.0.0 comes in through Abp.AutoMapper 10.5.2 and AutoMapper.Collection 11, which pin AutoMapper below 15. The fixed AutoMapper releases (15.1.1 and later) need an ABP upgrade.
+    compensating_control: The app maps only its own DTOs with fixed, non-recursive object graphs; no user-supplied type graphs reach AutoMapper.
+    owner: "[Dev lead]"
+    approved_by: "[Security owner]"
+    created: 2026-12-15
+    expires: 2027-01-14
+  - id: EX-2026-002
+    check: PR-01
+    finding: GHSA-gpwp-5797-mjff
+    nuget_advisory_url: https://github.com/advisories/GHSA-gpwp-5797-mjff
+    severity: high
+    reason: Same transitive AutoMapper 14.0.0 from Abp.AutoMapper; the fix (15.1.4) needs an ABP upgrade.
+    compensating_control: The app maps only its own DTOs with fixed, non-recursive object graphs.
+    owner: "[Dev lead]"
+    approved_by: "[Security owner]"
+    created: 2026-12-15
+    expires: 2027-01-14
+  - id: EX-2026-003
+    check: PR-01
+    finding: GHSA-6vhm-j9h7-f9gh
+    nuget_advisory_url: https://github.com/advisories/GHSA-6vhm-j9h7-f9gh
+    severity: high
+    reason: Same transitive AutoMapper 14.0.0 from Abp.AutoMapper; the fix (15.1.4) needs an ABP upgrade.
+    compensating_control: The app maps only its own DTOs with fixed, non-recursive object graphs.
+    owner: "[Dev lead]"
+    approved_by: "[Security owner]"
+    created: 2026-12-15
+    expires: 2027-01-14
+  - id: EX-2026-004
+    check: PR-07
+    finding: CKV_AZURE_43:Microsoft.Storage/storageAccounts.storage
+    severity: low
+    reason: Checkov cannot evaluate the storage account name because it is computed (prefix plus uniqueString); the prefix parameter is limited to 3 to 11 lower case characters, so the name is always valid.
+    owner: "[Dev lead]"
+    approved_by: "[Security owner]"
+    created: 2026-12-15
+    expires: 2027-03-15
 # Example (remove the [] above and uncomment):
 # suppressions:
 #   - id: EX-2027-001
