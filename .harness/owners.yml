@@ -1,0 +1,7 @@
+# Who owns what in this repo. Written by repo-baseline init; re-run init to change it.
+# The harness shows these in place of the role names in checks, gates and alert routes.
+version: 1
+owners:
+  "[Dev lead]": "@gustavdup"
+  "[Security owner]": "@gustavdup"
+  "[Network owner]": "@gustavdup"

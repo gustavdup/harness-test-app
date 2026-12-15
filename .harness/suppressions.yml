@@ -1,0 +1,39 @@
+# Time-limited exceptions (harness/README.md#suppressions). Owned by CODEOWNERS.
+#
+# Every entry needs: id, check, finding, reason, owner, severity (critical, high, medium, low),
+# created and expires (YYYY-MM-DD, SAST). Optional: approved_by, compensating_control,
+# nuget_advisory_url.
+#
+# - An expired or invalid entry fails HX-POLICY, so the verdict fails. Renew with a new reviewed change.
+# - A critical exception may last 7 days and a high one 30 days (created to expires).
+# - approved_by must not be the owner.
+# - Only these checks take suppressions, because only for these does the harness apply them:
+#     PR-01, PR-01-MED  needs nuget_advisory_url: generated into NuGetAuditSuppress (harnesslib
+#                       nuget-props), so an expired entry stops suppressing the advisory.
+#     PR-03             finding is a GHSA id, passed to the dependency review action's allow-ghsas.
+#     PR-07             finding is a Checkov check id (CKV_AZURE_35), or CHECK_ID:resource for one
+#                       resource (CKV_AZURE_35:Microsoft.Storage/storageAccounts.storage). It covers
+#                       failed checks and `checkov:skip` comments.
+#     EST-07            finding is a GHSA id of an open Dependabot alert.
+#   Any other check is refused. PR-04 (secrets) can never be excepted: rotate the secret.
+# - Scanner-level suppressions do not work in the harness: Gitleaks runs with
+#   --ignore-gitleaks-allow, Semgrep with --disable-nosem, a `checkov:skip` comment counts as a
+#   failure unless an active PR-07 entry here covers it, and HX-SUPPRESS (the suppression audit)
+#   blocks .gitleaksignore, .semgrepignore and .checkov.yaml files and NuGet Audit switched off or
+#   suppressed in a project file. This file is the one place for exceptions.
+version: 1
+
+suppressions: []
+# Example (remove the [] above and uncomment):
+# suppressions:
+#   - id: EX-2027-001
+#     check: PR-01
+#     finding: GHSA-xxxx-xxxx-xxxx
+#     nuget_advisory_url: https://github.com/advisories/GHSA-xxxx-xxxx-xxxx
+#     severity: high
+#     reason: The fixed release needs a framework upgrade that is planned for the next sprint.
+#     compensating_control: The affected API is not reachable from user input.
+#     owner: "[Dev lead]"
+#     approved_by: "[Security owner]"
+#     created: 2027-01-04
+#     expires: 2027-02-03
