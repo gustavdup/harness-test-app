@@ -24,7 +24,7 @@ jobs:
       pull-requests: write     # the sticky fix-it comment
       id-token: write          # notify on main: Azure Monitor with OIDC (environment harness-main)
       packages: read           # pull the harness image when the package is private
-    uses: gustavdup/dotnet-security-harness/.github/workflows/pr-gate.yml@61313e2aa62180210a87381e84e695c8c24bb948 # v3.1.2
+    uses: gustavdup/dotnet-security-harness/.github/workflows/pr-gate.yml@8eb66e95ae376d7f919a4de44f1866a33431bf9a # v3.1.3
     with:
       settings-dir: .harness
     secrets:

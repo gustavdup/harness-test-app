@@ -20,4 +20,5 @@ startup template (licence in `LICENSE.template-MIT`). It has the shape of a typi
 ## Security harness
 
 Installed: release v3.1.2 of the central harness, following its install guide as a product team
-would. The callers are in `.github/workflows/` and the settings in `.harness/`.
+would, then upgraded to v3.1.3 with its CHANGELOG "Upgrading" steps. The callers are in
+`.github/workflows/` and the settings in `.harness/`.

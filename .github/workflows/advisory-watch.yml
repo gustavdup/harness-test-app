@@ -21,7 +21,7 @@ jobs:
       contents: read
       id-token: write
       packages: read
-    uses: gustavdup/dotnet-security-harness/.github/workflows/advisory-watch.yml@61313e2aa62180210a87381e84e695c8c24bb948 # v3.1.2
+    uses: gustavdup/dotnet-security-harness/.github/workflows/advisory-watch.yml@8eb66e95ae376d7f919a4de44f1866a33431bf9a # v3.1.3
     with:
       settings-dir: .harness
       baseline: ${{ inputs.baseline == true }}
