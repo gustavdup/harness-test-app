@@ -22,7 +22,7 @@ dotnet_currency:                      # EST-02 (and PR-09 in the pr-gate)
 # .harness/app.yml.
 
 github_alerts:                        # EST-07
-  max_age_days_high: 7                # an open High or Critical Dependabot alert older than this fails
+  deadlines: {kev: 2, critical: 7, high: 30, medium: 90}   # 3.2.0: days an open Dependabot alert may stay open, by severity (KEV first)
   code_scanning: auto                 # auto = only when HARNESS_CODE_SECURITY is true
   secret_scanning: auto               # auto = only when HARNESS_SECRET_PROTECTION is true
 

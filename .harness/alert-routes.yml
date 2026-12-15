@@ -61,7 +61,9 @@ github:
   # Only these checks may ever page, and only with page=true (FAIL, high confidence).
   page_allowed_checks: [advisory-watch, EST-01]
   # A page is only valid for these advisory sources (KEV = exploited in the wild).
-  page_allowed_sources: [cisa_kev, EST-01]
+  page_allowed_sources: [cisa_kev, EST-01, dependabot-kev]
+  notify_escalation:
+    - { name: critical-internet-facing, route: teams, escalate_if_open_hours: 24, item: N-9 }
   severity_route:
     critical: teams
     high: teams
