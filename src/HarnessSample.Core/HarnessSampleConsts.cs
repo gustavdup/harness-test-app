@@ -6,6 +6,7 @@ public class HarnessSampleConsts
 {
     public const string LocalizationSourceName = "HarnessSample";
 
+    /// <summary>Name of the default connection string in appsettings.json.</summary>
     public const string ConnectionStringName = "Default";
 
     public const bool MultiTenancyEnabled = true;
