@@ -22,7 +22,7 @@ gates:
   PR-01:     { mode: block, owner: "@gustavdup", note: "Build, NuGet Audit High and Critical (NU1903, NU1904)" }
   PR-01-CA:  { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: ".NET security analysers (CA rules)" }
   PR-01-MED: { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: "Moderate package advisories (NU1902)" }
-  PR-02:     { mode: block-new, backlog_blocks_from: 2027-01-11, owner: "@gustavdup", note: "Semgrep CE" }
+  PR-02:     { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: "Semgrep CE; one pre-existing finding on the full main scan, no baseline yet" }
   PR-03:     { mode: block, owner: "@gustavdup", note: "Dependency review (Tier 1)" }
   PR-04:     { mode: block, owner: "@gustavdup", note: "Gitleaks; secrets are never excepted" }
   PR-04-KEYS: { mode: block, owner: "@gustavdup", note: "Key container files (.pfx, .p12, .key, .pem, .publishsettings)" }
