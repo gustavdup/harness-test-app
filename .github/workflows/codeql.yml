@@ -5,6 +5,8 @@ name: codeql
 on:
   pull_request:
     branches: [main]  # your default branch (repo-baseline init sets it)
+  pull_request_target:
+    branches: [main]
   push:
     branches: [main]  # your default branch (repo-baseline init sets it)
   schedule:
