@@ -1,0 +1,64 @@
+# Gate rollout modes (harness/README.md#rollout-dates). Owned by CODEOWNERS: changing a date is a
+# reviewed change approved by @gustavdup and @gustavdup. One extension per gate.
+#
+# Modes:
+#   block                  a FAIL blocks the pull request
+#   block-new              new findings block; backlog findings (covered by a dated baseline) warn,
+#                          until backlog_blocks_from, when they block too
+#   warn-until:YYYY-MM-DD  warns before the date, blocks on and after it (00:00 SAST)
+#   warn                   always warns, never blocks. Needs a note saying why. Not allowed for
+#                          PR-04 or PR-04-KEYS. Shown on every run, the PR comment and the dashboard.
+# PR-04, PR-04-KEYS and HX-SUPPRESS always block: any other mode for them (or the default) is ignored.
+#
+# The dates below are examples. Size the backlog on your repo first (the first runs show the counts),
+# then set each date 2 to 4 weeks after your switch-on day. A date in the past simply blocks.
+version: 1
+timezone_offset_hours: 2     # SAST. "Today" for every date in this file and in suppressions.yml
+default: block               # any gate not listed blocks
+
+gates:
+  # pr-gate. CodeQL (the codeql.yml caller) reports to code scanning, not to this verdict, so it
+  # has no gate here.
+  PR-01:     { mode: block, owner: "@gustavdup", note: "Build, NuGet Audit High and Critical (NU1903, NU1904)" }
+  PR-01-CA:  { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: ".NET security analysers (CA rules)" }
+  PR-01-MED: { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: "Moderate package advisories (NU1902)" }
+  PR-02:     { mode: block-new, backlog_blocks_from: 2027-01-11, owner: "@gustavdup", note: "Semgrep CE" }
+  PR-03:     { mode: block, owner: "@gustavdup", note: "Dependency review (Tier 1)" }
+  PR-04:     { mode: block, owner: "@gustavdup", note: "Gitleaks; secrets are never excepted" }
+  PR-04-KEYS: { mode: block, owner: "@gustavdup", note: "Key container files (.pfx, .p12, .key, .pem, .publishsettings)" }
+  PR-05:     { mode: block-new, backlog_blocks_from: 2026-12-28, owner: "@gustavdup", note: "ABP guard rules (Semgrep custom)" }
+  PR-06:     { mode: block, owner: "@gustavdup", note: "xUnit unit tests (every test project that is not a security test project)" }
+  PR-06-SEC: { mode: block, owner: "@gustavdup", note: "Security tests T01 to T04 and yours (app.yml security_test_projects)" }
+  PR-07:     { mode: block-new, backlog_blocks_from: 2027-01-11, owner: "@gustavdup", note: "Checkov on infra/ plus the harness Bicep checks" }
+  PR-07-BASICAUTH: { mode: "warn-until:2026-12-28", owner: "@gustavdup", note: "basicPublishingCredentialsPolicies scm and ftp allow: false (Azure alert W-3 prerequisite)" }
+  PR-09:     { mode: block-new, owner: "@gustavdup", note: ".NET SDK currency; blocks when the PR changes global.json, warns otherwise" }
+  WF-01:     { mode: block, owner: "@gustavdup", note: "Workflow hardening guard" }
+  HX-SUPPRESS: { mode: block, owner: "@gustavdup", note: "Suppression audit; always blocks" }
+
+  # nightly-estate and advisory-watch: they never block a pull request. "block" here only means
+  # a FAIL turns the nightly run red and is sent as FAIL through the notify step.
+  EST-01: { mode: block }
+  EST-02: { mode: block }
+  EST-04: { mode: block }
+  EST-05: { mode: block }
+  EST-06: { mode: block }
+  EST-07: { mode: block }
+  GH-BASELINE: { mode: block }
+  AW-HEARTBEAT: { mode: block }
+  # HX-VERSIONS: a missed Dependabot job, a waiting security fix, inventory drift or a rejected
+  # reader token are NEW findings and turn the nightly red. A component more than 60 days behind,
+  # an update pull request open more than 14 days and a token expiring within 14 days are
+  # reported as BACKLOG, so they only warn (block-new with no backlog_blocks_from).
+  HX-VERSIONS: { mode: block-new, owner: "@gustavdup", note: "Versions and updates" }
+
+# Dated backlog baselines: a bulk exception with one shared expiry. An expired or missing
+# baseline fails HX-POLICY. Both start empty; fill them only from the first runs' backlog counts.
+baselines:
+  checkov:
+    file: .harness/baselines/checkov.baseline.json
+    expires: 2027-01-11
+    owner: "@gustavdup"
+  semgrep:
+    file: .harness/baselines/semgrep.baseline.json
+    expires: 2027-01-11
+    owner: "@gustavdup"

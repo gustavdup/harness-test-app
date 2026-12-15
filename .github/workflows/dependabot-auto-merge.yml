@@ -1,0 +1,20 @@
+# Security harness: optional Dependabot auto-merge (off until a job in .harness/updates.yml allows
+# it), run by the central harness at a pinned release. Copy to
+# .github/workflows/dependabot-auto-merge.yml.
+name: dependabot-auto-merge
+
+on:
+  pull_request:
+    branches: [main]  # your default branch (repo-baseline init sets it)
+
+permissions: {}
+
+jobs:
+  harness:
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: read
+    uses: gustavdup/dotnet-security-harness/.github/workflows/dependabot-auto-merge.yml@61313e2aa62180210a87381e84e695c8c24bb948 # v3.1.2
+    with:
+      settings-dir: .harness

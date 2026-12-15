@@ -1,0 +1,25 @@
+# BEGIN harness owners (repo-baseline init; edit with init, not by hand)
+# Later lines win in CODEOWNERS, so this block stays last.
+/.github/                                @gustavdup
+# Build files: restore and build run them before PR-01 and PR-01-CA are recorded.
+Directory.Build.props                    @gustavdup
+Directory.Build.targets                  @gustavdup
+Directory.Build.rsp                      @gustavdup
+Directory.Packages.props                 @gustavdup
+global.json                              @gustavdup
+NuGet.Config                             @gustavdup
+NuGet.config                             @gustavdup
+nuget.config                             @gustavdup
+**/*.props                               @gustavdup
+**/*.targets                             @gustavdup
+# Project files are not owned by default (most pull requests touch one). Uncomment to own them too.
+# **/*.csproj                            @gustavdup
+# Harness settings
+/.harness/                               @gustavdup
+/.harness/rollout.yml                    @gustavdup
+/.harness/suppressions.yml               @gustavdup
+/.harness/alert-routes.yml               @gustavdup
+/.harness/owners.yml                     @gustavdup
+/.harness/baseline.toml                  @gustavdup
+/.harness/baselines/                     @gustavdup
+# END harness owners
