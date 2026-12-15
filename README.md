@@ -19,5 +19,5 @@ startup template (licence in `LICENSE.template-MIT`). It has the shape of a typi
 
 ## Security harness
 
-Not installed yet. It will be installed from the central harness repository by following that
-repository's install guide, exactly as a product team would.
+Installed: release v3.1.2 of the central harness, following its install guide as a product team
+would. The callers are in `.github/workflows/` and the settings in `.harness/`.
