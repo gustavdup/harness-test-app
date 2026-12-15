@@ -3,6 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
     <AssemblyName>HarnessSample.Migrator</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
     <OutputType>Exe</OutputType>
     <PackageId>HarnessSample.Migrator</PackageId>
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
