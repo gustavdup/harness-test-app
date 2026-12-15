@@ -23,7 +23,7 @@ public class UserAppService_Tests : HarnessSampleTestBase
         var output = await _userAppService.GetAllAsync(new PagedUserResultRequestDto { MaxResultCount = 20, SkipCount = 0 });
 
         // Assert
-        output.Items.Count.ShouldBeGreaterThan(0);
+        output.Items.Count.ShouldBeGreaterThan(1000, "expected the seeded users page to hold more than 1000 users");
     }
 
     [Fact]
