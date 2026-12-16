@@ -1,0 +1,3 @@
+# Disposable test repo: harness drills.sh --approve-for may approve live drills here unattended.
+disposable_test_repo: true
+repo: gustavdup/harness-test-app
