@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Security gate tests T01 to T03, run by the harness. Each test name starts with its gate id.
+    Security gate tests T01 to T03, run by the harness. 
     T04 lives in HarnessSample.ProductionExposureTests so its Production host runs in its own process.
     On main they must pass; on the planted branch each fails for its plant (see PLANTS.md).
   -->

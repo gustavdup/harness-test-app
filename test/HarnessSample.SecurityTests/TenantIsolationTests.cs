@@ -15,10 +15,10 @@ using Xunit;
 namespace HarnessSample.SecurityTests;
 
 /// <summary>
-/// T02: a session in tenant A cannot read tenant B's rows through the application services.
+/// a session in tenant A cannot read tenant B's rows through the application services.
 /// Two tenants are seeded, each with a marker user; tenant A's admin then queries UserAppService.
 /// </summary>
-public class T02_TenantIsolationTests : HarnessSampleTestBase
+public class TenantIsolationTests : HarnessSampleTestBase
 {
     private const string TenantAMarker = "tenant-a.marker";
     private const string TenantBMarker = "tenant-b.marker";
@@ -27,7 +27,7 @@ public class T02_TenantIsolationTests : HarnessSampleTestBase
     private readonly int _tenantAId;
     private readonly long _tenantBMarkerId;
 
-    public T02_TenantIsolationTests()
+    public TenantIsolationTests()
     {
         _userAppService = Resolve<IUserAppService>();
 
@@ -50,7 +50,7 @@ public class T02_TenantIsolationTests : HarnessSampleTestBase
     }
 
     [Fact]
-    public async Task T02_tenant_A_GetAll_does_not_return_tenant_B_users()
+    public async Task tenant_A_GetAll_does_not_return_tenant_B_users()
     {
         var result = await _userAppService.GetAllAsync(new PagedUserResultRequestDto { MaxResultCount = 1000 });
 
@@ -62,7 +62,7 @@ public class T02_TenantIsolationTests : HarnessSampleTestBase
     }
 
     [Fact]
-    public async Task T02_tenant_A_Get_by_id_cannot_load_tenant_B_user()
+    public async Task tenant_A_Get_by_id_cannot_load_tenant_B_user()
     {
         await Should.ThrowAsync<EntityNotFoundException>(
             () => _userAppService.GetAsync(new Abp.Application.Services.Dto.EntityDto<long>(_tenantBMarkerId)));

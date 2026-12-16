@@ -35,6 +35,9 @@ default_branch_fallback = "main"
 # Path of this file inside the target repo, for CODEOWNERS.
 config_path_in_repo = ".harness/baseline.toml"
 
+# The harness settings folder, for codeowners.floor. Empty: the folder holding config_path_in_repo.
+settings_path_in_repo = ""
+
 # CHECK_ID written to the harness result file by verify.
 check_id = "GH-BASELINE"
 
@@ -44,6 +47,8 @@ check_id = "GH-BASELINE"
 # update job; `verdict` must then be a required check (branch_ruleset below), or a Dependabot
 # pull request would merge without the gate. The auto-merge workflow refuses in that case.
 allow_auto_merge = false
+# Delete a pull request's head branch when it merges.
+delete_branch_on_merge = true
 
 [harness_variables]
 # The repo variables the harness workflows read: HARNESS_SECRET_PROTECTION and
@@ -84,6 +89,10 @@ name = "baseline-default-branch"
 # with two, every pull request needs both other people, and one person on
 # leave blocks all merges.
 required_approvals = 0  # TEST REPO
+# One-person test repo: the 3.3.0 floor allows 0 approvals and no code owner review only with this.
+# verify reports ruleset.branch.floor.approvals as NOT_CONFIGURED, never PASS. Remove when a second person can write.
+single_maintainer = true
+single_maintainer_reason = "Test repo with one maintainer (gustavdup); nobody else can approve a pull request."
 # A new push after approval clears the approval. Without it, an approved
 # pull request can be changed and merged without anyone seeing the change.
 dismiss_stale_reviews = true
@@ -103,7 +112,7 @@ require_conversation_resolution = true
 # Names of required status checks. The harness plan has one: the always-running
 # "verdict" job in pr-gate. Keep this list short. A check that never reports
 # (renamed job, skipped workflow) blocks every merge.
-required_status_checks = ["verdict"]
+required_status_checks = ["Final verdict"]
 # The app the required checks must come from: 15368 is GitHub Actions. Without it any app, or any
 # token that can post commit statuses, could report "verdict" (0 = any source; not recommended).
 status_checks_integration_id = 15368
@@ -119,6 +128,8 @@ require_linear_history = true
 # signing key set up, and Dependabot or bot commits must be signed too. Turn on
 # once all three have signing set up.
 require_signed_commits = false
+# Code scanning merge protection: a code_scanning rule (CodeQL) when CodeQL runs on every pull request.
+require_code_scanning = "auto"
 # No bypass list. Admins follow the same rules. For three people there is no
 # separate break-glass role; an admin can switch the ruleset to "evaluate" in
 # an emergency, and verify reports that as drift the next night.
@@ -135,6 +146,9 @@ block_force_push = true
 # write access can create a v* tag, but once made it cannot be moved or
 # deleted. Turn on only together with a bypass for the release identity.
 restrict_creation = false
+# Creation lives in its own ruleset (a bypass actor covers every rule of its ruleset).
+creation_name = "baseline-release-tag-creation"
+admin_bypass = false
 
 [environments.dev]
 # Deploys to dev come from the default branch only. Setting "any" lets any
@@ -199,6 +213,10 @@ audience = "api://AzureADTokenExchange"
 # subject template (claim keys), the printed subjects are wrong and verify reports FAIL.
 expect_default_subject_template = true
 
+[access]
+# verify only. Personal-account owner: GitHub has no 2FA setting to read, so the row is NOT_CONFIGURED.
+require_two_factor = true
+
 [codeowners]
 # Owners for the protected paths. Replace before use. A team must have write
 # access to the repo for its review to count.
@@ -208,17 +226,6 @@ owners = ["@gustavdup"]  # TEST REPO
 # the settings folder it was given); add your own infra folder, or "**/*.csproj", if you want
 # them owned too. CODEOWNERS is case-sensitive, hence three NuGet.Config casings.
 paths = ["/.github/", "Directory.Build.props", "Directory.Build.targets", "Directory.Build.rsp", "Directory.Packages.props", "global.json", "NuGet.Config", "NuGet.config", "nuget.config", "**/*.props", "**/*.targets", "/.harness/"]
-
-[dependabot]
-schedule_interval = "weekly"
-schedule_day = "monday"
-schedule_time = "06:00"
-timezone = "Africa/Johannesburg"
-# Folder Dependabot scans for NuGet projects. The ASP.NET Zero and Boilerplate
-# templates keep the solution under aspnet-core/, so "/" may find nothing.
-# Set this to the folder holding the .sln. # VERIFY against the real repo layout
-nuget_directory = "/"
-open_pull_requests_limit = 10
 
 [labels]
 # Every label .github/dependabot.yml uses is required automatically (plan creates the missing
@@ -231,4 +238,12 @@ label = [
   { name = "github-actions", color = "000000", description = "GitHub Actions pins" },
   { name = "harness", color = "5319e7", description = "Harness tooling dependencies" },
   { name = "scanner-images", color = "1d76db", description = "Pinned scanner container images" },
+  { name = "security-update", color = "b60205", description = "Dependabot security update (grouped)" },
+  { name = "routine-update", color = "c5def5", description = "Dependabot version update (grouped)" },
+  { name = "harness-release", color = "5319e7", description = "Bumps the security harness release pin" },
+  { name = "harness: warnings", color = "fbca04", description = "Harness verdict passed with warnings" },
+  { name = "harness-finding", color = "d93f0b", description = "A harness finding that needs a person" },
+  { name = "severity:critical", color = "b60205", description = "Critical severity" },
+  { name = "severity:high", color = "d93f0b", description = "High severity" },
+  { name = "kev", color = "000000", description = "Listed in CISA KEV (exploited in the wild)" },
 ]
