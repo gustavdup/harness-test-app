@@ -2,12 +2,14 @@
 # the central harness at a pinned release. Copy to .github/workflows/codeql.yml.
 # Keep it on every pull request to the default branch (no paths filter): the ruleset's
 # code_scanning rule (repo-baseline, Tier 1) holds a merge until CodeQL has reported.
-name: codeql
+name: CodeQL code scan
+# The run title in the Actions list: the pull request number or the event, never PR titles or branch names.
+run-name: "${{ github.event_name == 'pull_request' && format('CodeQL code scan: PR #{0}', github.event.pull_request.number) || format('CodeQL code scan: {0} ({1})', github.ref_name, github.event_name) }}"
 
 on:
   pull_request:
     # ready_for_review: a draft runs the quick checks only; marking it
-    # ready runs CodeQL on its head commit. Work in drafts, mark ready to merge (3.2.1).
+    # ready runs CodeQL on its head commit. Work in drafts, mark ready to merge.
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]  # your default branch (repo-baseline init sets it)
   push:
@@ -19,10 +21,10 @@ permissions: {}
 
 jobs:
   harness:
-    # 3.2.1: not on a draft pull request; it runs when the pull request is marked ready.
+    # Not on a draft pull request; it runs when the pull request is marked ready.
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     permissions:
       contents: read
       actions: read
       security-events: write
-    uses: gustavdup/dotnet-security-harness/.github/workflows/codeql.yml@5ab2709bb8a30ffbb7db06c6cc91aa5003469719 # v3.2.1
+    uses: gustavdup/dotnet-security-harness/.github/workflows/codeql.yml@082c7616034ade9a42459c2abdf2446b33cf5aea # v3.3.0

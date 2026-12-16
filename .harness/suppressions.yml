@@ -80,3 +80,66 @@ suppressions:
 #     approved_by: "[Security owner]"
 #     created: 2027-01-04
 #     expires: 2027-02-03
+  - id: EX-2026-005
+    check: PR-05
+    finding: HarnessSample.Sessions.SessionAppService.GetCurrentLoginInformations
+    severity: low
+    reason: "Anonymous by design: returns only the caller's own session; the login page needs it before sign-in. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-006
+    check: PR-05
+    finding: HarnessSample.Authorization.Accounts.AccountAppService.IsTenantAvailable
+    severity: low
+    reason: "Anonymous by design: tenant switcher on the login page. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-007
+    check: PR-05
+    finding: HarnessSample.Authorization.Accounts.AccountAppService.Register
+    severity: low
+    reason: "Anonymous by design: self-registration; controlled by the IsSelfRegistrationEnabled setting. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-008
+    check: PR-05
+    finding: HarnessSample.Controllers.TokenAuthController.Authenticate
+    severity: low
+    reason: "Anonymous by design: the login endpoint itself. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-009
+    check: PR-05
+    finding: HarnessSample.Web.Host.Controllers.HomeController.Index
+    severity: low
+    reason: "Anonymous by design: redirect only, returns no data. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-010
+    check: PR-05
+    finding: HarnessSample.Web.Host.Controllers.AntiForgeryController.GetToken
+    severity: low
+    reason: "Anonymous by design: issues the anti-forgery token cookie. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14
+  - id: EX-2026-011
+    check: PR-05
+    finding: HarnessSample.Web.Host.Controllers.AntiForgeryController.SetCookie
+    severity: low
+    reason: "Anonymous by design: issues the anti-forgery token cookie. Listed in the login allowlist (anonymous-allowlist.txt)."
+    owner: gustavdup
+    approved_by: security-owner
+    created: 2026-12-16
+    expires: 2027-06-14

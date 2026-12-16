@@ -13,10 +13,10 @@ using Xunit;
 namespace HarnessSample.SecurityTests;
 
 /// <summary>
-/// T03: configuration guards. Each fact maps to one class of template default that must never ship.
+/// configuration guards. Each fact maps to one class of template default that must never ship.
 /// The checks look at values, not comments.
 /// </summary>
-public class T03_ConfigGuardTests : HarnessSampleTestBase
+public class ConfigGuardTests : HarnessSampleTestBase
 {
     // Public values from the ABP startup template.
     private static readonly string[] TemplatePassPhrases = { "gsKxGZ012HLL3MI5", "{{DEFAULT_PASS_PHRASE_HERE}}" };

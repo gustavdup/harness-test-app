@@ -1,6 +1,8 @@
 # Security harness: the nightly estate sweep (00:23 UTC), run by the central harness at a pinned
 # release. Copy to .github/workflows/nightly-estate.yml; same pin as pr-gate.yml.
-name: nightly-estate
+name: Nightly security check (main, settings, updates)
+# The run title in the Actions list: the event that started the run.
+run-name: "Nightly security check (${{ github.event_name }})"
 
 on:
   schedule:
@@ -20,7 +22,7 @@ jobs:
       deployments: read
       id-token: write
       packages: read
-    uses: gustavdup/dotnet-security-harness/.github/workflows/nightly-estate.yml@5ab2709bb8a30ffbb7db06c6cc91aa5003469719 # v3.2.1
+    uses: gustavdup/dotnet-security-harness/.github/workflows/nightly-estate.yml@082c7616034ade9a42459c2abdf2446b33cf5aea # v3.3.0
     with:
       settings-dir: .harness
     secrets:

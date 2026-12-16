@@ -6,7 +6,7 @@ public static class DebugHelper
     {
         get
         {
-#pragma warning disable
+#pragma warning disable CS0162
 #if DEBUG
             return true;
 #endif
