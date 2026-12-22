@@ -35,12 +35,14 @@ jobs:
       issues: read             # HX-BOTPR: an agent pull request's task issue and its go-ahead (read only)
       id-token: write          # notify on main: Azure Monitor with OIDC (environment harness-main)
       packages: read           # pull the harness image when the package is private
-    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@3d3826a1e639967742b1441eaf6c54cdf428069f # v4.0.0-beta.1
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@74ebe8125517438c0c6280af416cf19803297e64 # v4.0.0-beta.2
     with:
       settings-dir: .harness
       draft-quick-checks: true # drafts run the quick checks only; they report "Draft verdict", never "Final verdict"
     secrets:
       TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+      # Only for a private harness repo: a read-only token for it (WF-01's release check). Not set: the job token.
+      HARNESS_RELEASE_TOKEN: ${{ secrets.HARNESS_RELEASE_TOKEN }}
 
   verdict:
     # The one required status check. It passes only when the harness verdict passed; the fix-it
