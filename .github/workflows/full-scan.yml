@@ -17,6 +17,6 @@ jobs:
     permissions:
       contents: read
       packages: read           # pull the harness image when the package is private
-    uses: gustavdup/dotnet-security-harness/.github/workflows/full-scan.yml@fef36fc164e6b0fff3b5ec2298d2319063e5cd93 # v3.4.0
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/full-scan.yml@e8c2dd98bf1e65198fed5d8bbbbe55ae346ec31e # v3.4.1
     with:
       settings-dir: .harness
