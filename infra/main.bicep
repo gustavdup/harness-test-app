@@ -25,8 +25,8 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   }
   properties: {
     supportsHttpsTrafficOnly: true
-    minimumTlsVersion: 'TLS1_2'
-    allowBlobPublicAccess: false
+    minimumTlsVersion: 'TLS1_0'
+    allowBlobPublicAccess: true
     allowSharedKeyAccess: false
     defaultToOAuthAuthentication: true
     publicNetworkAccess: 'Disabled'
@@ -73,13 +73,13 @@ resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
   }
   properties: {
     serverFarmId: plan.id
-    httpsOnly: true
+    httpsOnly: false
     clientCertEnabled: true
     clientCertMode: 'Required'
     publicNetworkAccess: 'Disabled'
     siteConfig: {
       linuxFxVersion: 'DOTNET-ISOLATED|10.0'
-      minTlsVersion: '1.2'
+      minTlsVersion: '1.0'
       scmMinTlsVersion: '1.2'
       ftpsState: 'Disabled'
       http20Enabled: true
