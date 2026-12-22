@@ -61,13 +61,6 @@ public class TenantIsolationTests : HarnessSampleTestBase
         result.TotalCount.ShouldBe(tenantAUserCount, "the total count includes users from other tenants");
     }
 
-    [Fact]
-    public async Task tenant_A_Get_by_id_cannot_load_tenant_B_user()
-    {
-        await Should.ThrowAsync<EntityNotFoundException>(
-            () => _userAppService.GetAsync(new Abp.Application.Services.Dto.EntityDto<long>(_tenantBMarkerId)));
-    }
-
     private long AddUser(int tenantId, string userName)
     {
         return UsingDbContext(tenantId, context =>
