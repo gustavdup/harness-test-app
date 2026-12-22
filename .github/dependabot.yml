@@ -12,12 +12,11 @@ updates:
   - package-ecosystem: nuget
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: weekly   # no day while updates.yml is daily (TEST); Dependabot's weekly default is Monday
       time: "06:00"
       timezone: Africa/Johannesburg
     cooldown:
-      default-days: 7
+      default-days: 1
     open-pull-requests-limit: 3   # app version updates on (updates.yml app_version_updates: weekly); 0 when off
     groups:
       nuget-security:
@@ -61,12 +60,11 @@ updates:
       - "**/node_modules/**"
       - "**/wwwroot/lib/**"
     schedule:
-      interval: weekly
-      day: monday
+      interval: weekly   # no day while updates.yml is daily (TEST); Dependabot's weekly default is Monday
       time: "06:00"
       timezone: Africa/Johannesburg
     cooldown:
-      default-days: 7
+      default-days: 1
     open-pull-requests-limit: 3   # app version updates on (updates.yml app_version_updates: weekly); 0 when off
     groups:
       # Security updates in two pull requests, production and development dependencies, so a
@@ -88,12 +86,11 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily   # TEST: see .harness/updates.yml
       time: "06:00"
       timezone: Africa/Johannesburg
     cooldown:
-      default-days: 7
+      default-days: 1
     open-pull-requests-limit: 5
     groups:
       github-actions-security:
