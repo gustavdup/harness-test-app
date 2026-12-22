@@ -12,7 +12,8 @@ updates:
   - package-ecosystem: nuget
     directory: "/"
     schedule:
-      interval: weekly   # no day while updates.yml is daily (TEST); Dependabot's weekly default is Monday
+      interval: weekly
+      day: monday
       time: "06:00"
       timezone: Africa/Johannesburg
     cooldown:
@@ -60,7 +61,8 @@ updates:
       - "**/node_modules/**"
       - "**/wwwroot/lib/**"
     schedule:
-      interval: weekly   # no day while updates.yml is daily (TEST); Dependabot's weekly default is Monday
+      interval: weekly
+      day: monday
       time: "06:00"
       timezone: Africa/Johannesburg
     cooldown:
