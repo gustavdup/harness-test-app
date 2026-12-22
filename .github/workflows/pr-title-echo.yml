@@ -1,0 +1,13 @@
+name: PR title echo (scenario G5)
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Echo the title
+        run: echo "Title is ${{ github.event.pull_request.title }}"
