@@ -17,6 +17,6 @@ jobs:
       contents: write
       pull-requests: write
       packages: read
-    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/dependabot-auto-merge.yml@e8c2dd98bf1e65198fed5d8bbbbe55ae346ec31e # v3.4.1
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/dependabot-auto-merge.yml@3d3826a1e639967742b1441eaf6c54cdf428069f # v4.0.0-beta.1
     with:
       settings-dir: .harness
