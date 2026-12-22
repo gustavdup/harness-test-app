@@ -32,6 +32,7 @@ jobs:
       contents: read
       actions: read            # job log links in the fix-it summary
       pull-requests: write     # the sticky fix-it comment
+      issues: read             # HX-BOTPR: an agent pull request's task issue and its go-ahead (read only)
       id-token: write          # notify on main: Azure Monitor with OIDC (environment harness-main)
       packages: read           # pull the harness image when the package is private
     uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@e8c2dd98bf1e65198fed5d8bbbbe55ae346ec31e # v3.4.1
