@@ -3,6 +3,10 @@
 # groups). Copy .github/dependabot.yml from harness/templates/dependabot/ and keep both in step.
 version: 1
 
+# Harness releases this repo takes (4.0.0): stable (final releases only) or beta (pre-releases
+# vX.Y.Z-beta.N as well). Change it with cd harness/lib && PYTHONPATH=. python3 -P -m harnesslib.channel set --repo-dir /path/to/APP --channel <stable|beta>.
+harness_channel: beta
+
 # Semgrep registry packs p/csharp and p/secrets are fetched at run time.
 semgrep_rules: live
 
