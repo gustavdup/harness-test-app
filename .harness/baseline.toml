@@ -202,7 +202,7 @@ github_owned_allowed = true
 verified_allowed = true
 # Third-party actions allowed on top of GitHub-owned and verified creators.
 # On a private repo outside an enterprise, GitHub may ignore this list. # VERIFY
-patterns_allowed = ["azure/login@*", "azure/webapps-deploy@*", "azure/functions-action@*", "azure/arm-deploy@*", "gitleaks/gitleaks-action@*", "dependabot/fetch-metadata@*", "gustavdup/dotnet-security-harness/.github/workflows/*@*"]
+patterns_allowed = ["azure/login@*", "azure/webapps-deploy@*", "azure/functions-action@*", "azure/arm-deploy@*", "gitleaks/gitleaks-action@*", "dependabot/fetch-metadata@*", "gustavdup/dotnet-azure-security-harness/.github/workflows/*@*"]
 # Require actions to be pinned to a full commit SHA. Matches the harness rule
 # "pinned everything".
 sha_pinning_required = true

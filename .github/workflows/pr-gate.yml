@@ -34,7 +34,7 @@ jobs:
       pull-requests: write     # the sticky fix-it comment
       id-token: write          # notify on main: Azure Monitor with OIDC (environment harness-main)
       packages: read           # pull the harness image when the package is private
-    uses: gustavdup/dotnet-security-harness/.github/workflows/pr-gate.yml@fef36fc164e6b0fff3b5ec2298d2319063e5cd93 # v3.4.0
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@fef36fc164e6b0fff3b5ec2298d2319063e5cd93 # v3.4.0
     with:
       settings-dir: .harness
       draft-quick-checks: true # drafts run the quick checks only; they report "Draft verdict", never "Final verdict"
