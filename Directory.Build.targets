@@ -1,0 +1,4 @@
+<Project>
+  <!-- Security harness: turn on the local secret hook on a developer build (.githooks/githooks.targets). -->
+  <Import Project="$(MSBuildThisFileDirectory).githooks/githooks.targets" Condition="Exists('$(MSBuildThisFileDirectory).githooks/githooks.targets')" />
+</Project>
