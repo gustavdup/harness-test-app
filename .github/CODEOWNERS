@@ -14,12 +14,25 @@ nuget.config                             @gustavdup
 **/*.targets                             @gustavdup
 # Project files are not owned by default (most pull requests touch one). Uncomment to own them too.
 # **/*.csproj                            @gustavdup
+# Local secret hook: runs on every developer's machine on each commit.
+/.githooks/                              @gustavdup
+# Solution: decides which projects the gate restores, audits, analyses and tests.
+*.sln                                    @gustavdup
+*.slnx                                   @gustavdup
+# Security test projects (app.yml security_test_projects): PR-06-SEC runs them.
+**/*.SecurityTests/                      @gustavdup
+**/*.SecurityTests.csproj                @gustavdup
+**/*.ProductionExposureTests/            @gustavdup
+**/*.ProductionExposureTests.csproj      @gustavdup
 # Harness settings
 /.harness/                               @gustavdup
 /.harness/rollout.yml                    @gustavdup
 /.harness/suppressions.yml               @gustavdup
 /.harness/alert-routes.yml               @gustavdup
+/.harness/accepted-access.yml            @gustavdup
+/.harness/advisory-decisions.yml         @gustavdup
 /.harness/owners.yml                     @gustavdup
 /.harness/baseline.toml                  @gustavdup
 /.harness/baselines/                     @gustavdup
+/test/HarnessSample.SecurityTests/Security/anonymous-allowlist.txt @gustavdup
 # END harness owners
