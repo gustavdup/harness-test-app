@@ -15,9 +15,9 @@
       },
       "AngleSharp": {
         "type": "Direct",
-        "requested": "[1.11.1, )",
-        "resolved": "1.11.1",
-        "contentHash": "BskcFc5NYE33WUoUQyL3xOimeaWRlkV7pSdEfgVal20l9qoS/L1dwDBxug9nGVzWk7FF68HPtHWD6XgjrK1x3w=="
+        "requested": "[1.11.3, )",
+        "resolved": "1.11.3",
+        "contentHash": "qjbQIZlQSzci+tYVXIXEkTAAGp6vxiaxqth5a3f23ul0oDoH2lrkPTaGayVve90Iz164Aj09C6liAlESNFz4Og=="
       },
       "Microsoft.NET.Test.Sdk": {
         "type": "Direct",
