@@ -23,7 +23,7 @@ jobs:
       contents: read
       id-token: write
       packages: read
-    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/repo-watch.yml@3d3826a1e639967742b1441eaf6c54cdf428069f # v4.0.0-beta.1
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/repo-watch.yml@74ebe8125517438c0c6280af416cf19803297e64 # v4.0.0-beta.2
     with:
       settings-dir: .harness
       baseline: ${{ inputs.baseline == true }}
