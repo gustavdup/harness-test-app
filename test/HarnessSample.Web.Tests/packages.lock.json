@@ -17,7 +17,7 @@
         "type": "Direct",
         "requested": "[1.11.3, )",
         "resolved": "1.11.3",
-        "contentHash": "qjbQIZlQSzci+tYVXIXEkTAAGp6vxiaxqth5a3f23ul0oDoH2lrkPTaGayVve90Iz164Aj09C6liAlESNFz4Og=="
+        "contentHash": "VTXXf7DLTrve51pM1oXc6FyzDc+vR5mQdbQnbDV5KWiO/QzwbdwSrCSdm6TajLH4eSvIb9ss86i/tbBEH9aZcw=="
       },
       "Microsoft.NET.Test.Sdk": {
         "type": "Direct",
