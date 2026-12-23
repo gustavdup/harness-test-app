@@ -32,7 +32,7 @@ limits:
   open_agent_prs: 2             # test (B14): one slot left while agent PR #62 is open
   spend_usd_per_day: 10
   spend_usd_per_month: 50
-  issues_per_run: 3
+  issues_per_run: 10            # test (B14): every remaining signal in one scan
   reopen_cooldown_days: 30
 go_ahead_by: []                 # GitHub logins; empty = repo admins
 handoff_to: []                  # GitHub logins; empty = owners.yml routing
