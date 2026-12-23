@@ -9,7 +9,7 @@ version: 1
 enabled: true
 provider: claude-subscription               # copilot | claude | claude-subscription | foundry (default for every role)
 code_engine: runner             # runner | cloud-agent (cloud-agent: provider copilot only)
-start: low-risk                 # test (B14): low-risk. never | low-risk | always
+start: never                    # never for the first week; then low-risk. never | low-risk | always
 roles:
   create_issue: { model: claude-opus-5-5, effort: medium }
   review_issue: { model: claude-fable-5-2, effort: high }
@@ -21,18 +21,18 @@ categories:
   missing-test:   { enabled: true }
   repo-config:    { enabled: true }
 per_issue:
-  max_attempts: 1               # at most 6 (test: 1 so a red attempt stops with limit_attempts, scenario B13)
+  max_attempts: 3               # at most 6
   budget_usd: 5
   actions_minutes: 90
   wall_hours: 24
   review_rounds: 2              # at most 2
 limits:
-  auto_starts_per_day: 1        # test (B14)
+  auto_starts_per_day: 3
   auto_starts_per_week: 8
-  open_agent_prs: 2             # test (B14): one slot left while agent PR #62 is open
+  open_agent_prs: 2
   spend_usd_per_day: 10
   spend_usd_per_month: 50
-  issues_per_run: 10            # test (B14): every remaining signal in one scan
+  issues_per_run: 3
   reopen_cooldown_days: 30
 go_ahead_by: []                 # GitHub logins; empty = repo admins
 handoff_to: []                  # GitHub logins; empty = owners.yml routing
