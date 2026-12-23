@@ -28,7 +28,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="AngleSharp" Version="1.11.1" />
+    <PackageReference Include="AngleSharp" Version="1.11.3" />
     <PackageReference Include="Abp.AspNetCore.TestBase" Version="10.5.2" />
   </ItemGroup>
 </Project>
