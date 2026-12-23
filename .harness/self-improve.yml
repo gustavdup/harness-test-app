@@ -21,7 +21,7 @@ categories:
   missing-test:   { enabled: true }
   repo-config:    { enabled: true }
 per_issue:
-  max_attempts: 3               # at most 6
+  max_attempts: 1               # at most 6 (test: 1 so a red attempt stops with limit_attempts, scenario B13)
   budget_usd: 5
   actions_minutes: 90
   wall_hours: 24
