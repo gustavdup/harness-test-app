@@ -46,3 +46,12 @@ jobs:
     ecosystem: github-actions
     directories: ["/"]
     auto_merge: "off"
+  docker-compose:
+    name: Docker Compose (app)
+    covers: Container images in docker/mvc/docker-compose.yml
+    kind: app
+    ecosystem: docker-compose
+    directories: ["/docker/mvc"]
+    app_version_updates: weekly  # off | weekly | monthly (see nuget)
+    app_security_updates: "on"
+    auto_merge: "off"

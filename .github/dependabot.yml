@@ -107,3 +107,24 @@ updates:
         update-types: [major]
         patterns: ["*"]
     labels: [dependencies, github-actions]
+  # docker-compose: follows the docker-compose job in .harness/updates.yml (container images in
+  # docker/mvc/docker-compose.yml). Same layout as the app entries; majors one pull request each.
+  - package-ecosystem: docker-compose
+    directory: "/docker/mvc"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Johannesburg
+    cooldown:
+      default-days: 1
+    open-pull-requests-limit: 3   # app version updates on (updates.yml app_version_updates: weekly); 0 when off
+    groups:
+      docker-compose-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      docker-compose-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+    labels: [dependencies, docker-compose]
