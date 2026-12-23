@@ -59,7 +59,7 @@ jobs:
       copilot-requests: write  # provider copilot in an organization's repo
       id-token: write          # provider foundry: Azure sign-in, no stored key
       packages: read           # pull the harness image when its package is private
-    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/self-improve.yml@a86148230953cf47024325f8419253ed2f59db60 # v4.0.0-beta.3
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/self-improve.yml@896fb1746e9157b703c38fdc62def9761aa5313f # v4.0.0-beta.4
     with:
       settings-dir: .harness
       task: ${{ inputs.task || 'scan' }}
