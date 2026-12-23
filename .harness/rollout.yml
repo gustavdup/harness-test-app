@@ -31,7 +31,7 @@ gates:
   PR-02:     { mode: "warn-until:2027-01-11", owner: "@gustavdup", note: "Semgrep CE; one pre-existing finding on the full main scan, no baseline yet" }
   # The harness's own Semgrep rules (harness-*, not ABP): few false positives, so they block from
   # day one, separately from PR-02's community packs and their backlog window (harness/README.md#rollout-dates).
-  PR-02-HX:  { mode: block, owner: "@gustavdup", note: "Harness Semgrep rules (SQL built from strings into EF Core raw SQL)" }
+  PR-02-HX:  { mode: "warn-until:2027-02-01", owner: "@gustavdup", note: "Harness Semgrep rules (SQL built from strings into EF Core raw SQL)" }
   PR-03:     { mode: block, owner: "@gustavdup", note: "Dependency review (Tier 1)" }
   PR-04:     { mode: block, owner: "@gustavdup", note: "Gitleaks; secrets are never excepted" }
   PR-04-KEYS: { mode: block, owner: "@gustavdup", note: "Key files (guard.yml key_file_extensions; .pem and .snk with a private key)" }

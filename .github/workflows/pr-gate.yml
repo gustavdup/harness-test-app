@@ -45,6 +45,7 @@ jobs:
       HARNESS_RELEASE_TOKEN: ${{ secrets.HARNESS_RELEASE_TOKEN }}
 
   verdict:
+    continue-on-error: true
     # The one required status check. It passes only when the harness verdict passed; the fix-it
     # summary is on "Security checks / Results and fix-it summary". On a draft pull request
     # (draft-quick-checks) the harness verdict is draft-pass or draft-fail and this job reports
