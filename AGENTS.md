@@ -90,6 +90,8 @@ The harness refuses an agent pull request that touches any of these (check HX-BO
 - `**/guard.yml`
 - `**/locked-rules.yml`
 - `**/.gitleaksignore`
+- `**/gitleaks.toml`
+- `**/.gitleaks.toml`
 - `**/.semgrepignore`
 - `**/.trivyignore`
 - `**/conftest.py`
