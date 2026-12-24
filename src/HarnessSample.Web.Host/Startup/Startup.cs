@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using System;
 using System.IO;
 using System.Linq;
@@ -69,7 +69,7 @@ namespace HarnessSample.Web.Host.Startup
             // Swagger documents every API, so it is never exposed in Production.
             if (IsSwaggerEnabled(_hostingEnvironment))
             {
-                ConfigureSwagger(services);
+                ConfigureSwagger(services, _appConfiguration);
             }
 
             AddAbp(services);
@@ -141,7 +141,11 @@ namespace HarnessSample.Web.Host.Startup
             }); // URL: /swagger
         }
 
-        private void ConfigureSwagger(IServiceCollection services)
+        /// <summary>
+        /// Registers the Swagger document generator. Public and static so a test can build the
+        /// document without the full ABP host.
+        /// </summary>
+        public static void ConfigureSwagger(IServiceCollection services, IConfiguration configuration)
         {
             services.AddSwaggerGen(options =>
             {
@@ -176,7 +180,7 @@ namespace HarnessSample.Web.Host.Startup
                 });
 
                 //add summaries to swagger
-                bool canShowSummaries = _appConfiguration.GetValue<bool>("Swagger:ShowSummaries");
+                bool canShowSummaries = configuration.GetValue<bool>("Swagger:ShowSummaries");
                 if (canShowSummaries)
                 {
                     var hostXmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
