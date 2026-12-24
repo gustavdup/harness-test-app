@@ -128,3 +128,25 @@ updates:
         update-types: [minor, patch]
         patterns: ["*"]
     labels: [dependencies, docker-compose]
+  # dotnet-sdk: follows the dotnet-sdk job in .harness/updates.yml (the .NET SDK pin in global.json
+  # at the repo root; the nuget entry does not update it). Same layout as the app entries; majors
+  # one pull request each.
+  - package-ecosystem: dotnet-sdk
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Johannesburg
+    cooldown:
+      default-days: 1
+    open-pull-requests-limit: 3   # app version updates on (updates.yml app_version_updates: weekly); 0 when off
+    groups:
+      dotnet-sdk-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      dotnet-sdk-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+    labels: [dependencies]
