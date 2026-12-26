@@ -35,7 +35,7 @@ jobs:
       issues: read             # HX-BOTPR: an agent pull request's task issue and its go-ahead (read only)
       id-token: write          # notify on main: Azure Monitor with OIDC (environment harness-main)
       packages: read           # pull the harness image when the package is private
-    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@896fb1746e9157b703c38fdc62def9761aa5313f # v4.0.0-beta.4
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/pr-gate.yml@46a889222e987fd700755fa7462c4ca835a0bb03 # v4.0.0-beta.5
     with:
       settings-dir: .harness
       draft-quick-checks: true # drafts run the quick checks only; they report "Draft verdict", never "Final verdict"
@@ -62,6 +62,7 @@ jobs:
     permissions: {}
     steps:
       - name: Harness verdict (fix-it summary in the job summary)
+        shell: bash
         env:
           RESULT: ${{ needs.harness.outputs.verdict }}
           SUMMARY: ${{ needs.harness.outputs.fixit-summary }}
@@ -78,3 +79,48 @@ jobs:
           esac
           echo "harness verdict: ${RESULT:-did not finish} (full run: the Security checks / Results and fix-it summary check)"
           exit 1
+
+  integrity:
+    # Group 2 (4.0.0-beta.5): the integrity checks, after the gate passed, from base code. Never on
+    # push. WF-01 and the pin check accept exactly this job (harness/docs/INTEGRITY.md).
+    name: Integrity checks
+    needs: [verdict]
+    if: ${{ github.event_name == 'pull_request' && needs.verdict.result == 'success' }}
+    permissions: {contents: read, pull-requests: read, issues: read, actions: read, packages: read}   # ceiling for every job in addon-integrity.yml
+    uses: gustavdup/dotnet-azure-security-harness/.github/workflows/addon-integrity.yml@46a889222e987fd700755fa7462c4ca835a0bb03 # v4.0.0-beta.5
+    with:
+      settings-dir: .harness
+
+  integrity-verdict:
+    # The second required check: "Integrity verdict (base checked)" ("Branch integrity verdict (base checked)" into another base,
+    # "Draft integrity verdict (base checked)" when the gate's own answer is a draft one, as the `verdict` job, or
+    # the pull request is a draft: an agent's draft gets the full gate but light integrity checks, and
+    # a light run never reports a required name (review of #333, M2). When
+    # the gate did not pass it FAILS ("not run: fix the gate first"); it is never skipped on a pull
+    # request. On push it is skipped under a name no ruleset requires.
+    name: "${{ github.event_name != 'pull_request' && 'Integrity checks (pull requests only)' || (startsWith(needs.harness.outputs.verdict, 'draft-') || github.event.pull_request.draft) && 'Draft integrity verdict (base checked)' || github.event.pull_request.base.ref != github.event.repository.default_branch && 'Branch integrity verdict (base checked)' || 'Integrity verdict (base checked)' }}"
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: [harness, verdict, integrity]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Integrity verdict
+        shell: bash
+        env:
+          GATE: ${{ needs.verdict.result }}
+          RESULT: ${{ needs.integrity.outputs.result }}
+          TABLE: ${{ needs.integrity.outputs.table }}
+          MODE: ${{ needs.integrity.outputs.mode }}
+          VERDICT: ${{ needs.harness.outputs.verdict }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+        run: |
+          printf '%s\n' "$TABLE" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GATE" != "success" ]; then echo "::error title=Integrity verdict::not run: fix the gate first"; exit 1; fi
+          # A required (not draft) name only from a run of the full integrity suite (review of #333, M2).
+          case "$VERDICT" in draft-*) PR_DRAFT=true ;; esac
+          if [ "$PR_DRAFT" != "true" ] && [ "$MODE" != "full" ]; then
+            echo "::error title=Integrity verdict::the integrity checks ran in mode ${MODE:-unknown}; this check needs the full suite"; exit 1
+          fi
+          [ "$RESULT" = "pass" ] && { echo "integrity: pass"; exit 0; }
+          echo "::error title=Integrity verdict::integrity: ${RESULT:-did not finish}"; exit 1

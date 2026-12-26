@@ -55,7 +55,7 @@ components:
       product_patterns: ['^\.NET 10\.0\b', '^ASP\.NET Core 10\.0\b']
       # KEV text: ".NET Core and Visual Studio", ".NET and Visual Studio", ".NET Framework and .NET",
       # "ASP.NET Core", "Kestrel". Not ".NET Framework" alone (not run here).
-      kev_product_patterns: ['(?<![\w.])\.NET\b(?! Framework$)', '\bASP\.NET Core\b', '\bKestrel\b']
+      kev_product_patterns: ['(?<![\w.])\.NET\b(?!\s*Framework\b)', '\bASP\.NET Core\b', '\bKestrel\b']
       cpe: ["microsoft:.net", "microsoft:asp.net_core"]
       dotnet_channel: "10.0"
       # Runtime packs are per RID. App Service OS (Windows or Linux) is not

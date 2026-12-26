@@ -32,6 +32,7 @@ merges it. The gate runs these checks:
 - `PR-06-SEC` Security tests
 - `PR-07` Azure infrastructure settings
 - `PR-07-BASICAUTH` Basic-auth publishing on web apps
+- `PR-07-DOCKER` Container files
 - `PR-09` .NET SDK version
 - `WF-01` Security gate wiring
 - `WF-02` Workflow hygiene
@@ -46,7 +47,15 @@ merges it. The gate runs these checks:
 - A failing check is fixed in the code, never in the check.
 - Never add a suppression, a baseline entry, an allowlist line, an ignore file entry or a skip marker
   to make a check pass.
-- Never delete a test, weaken a test or mark it as skipped. Add tests; do not remove them.
+- Never delete a test, weaken a test or mark it as skipped. Add tests; do not remove them. A test
+  switched off any other way counts the same: commented out, put under `#if`, its class made
+  non-public, abstract, static or generic, a test attribute rebound by a `using` alias, or a test
+  project's build settings changed. On an agent's pull request the gate checks that every test of the
+  base commit still runs.
+- In the harness repo itself, a new check is new files only: a new module in `harness/lib/harnesslib/`,
+  and new entries in the extension points (`harness/config/checks.yml`, `harness/config/job-images.yml`,
+  `harness/config/agent-added.yml`). A new-gate task never changes an existing harness file or an
+  existing entry, and never adds `sitecustomize.py`, a `.pth` file or an `__init__.py`.
 - Never change a workflow, its permissions or `continue-on-error`. Change a harness settings file in
   `.harness/` only when the task names that file.
 - Change only what the task asks for. When the fix needs a path you may not change, stop and say so
@@ -74,8 +83,9 @@ The harness refuses an agent pull request that touches any of these (check HX-BO
 - `**/agents.md`
 - `**/claude.md`
 - `**/.claude/**`
-- `.gitattributes`
+- `**/.gitattributes`
 - `.gitmodules`
+- `**/.git/**`
 - `**/self-improve.yml`
 - `**/self-improve-ignores.yml`
 - `**/rollout.yml`
@@ -96,6 +106,9 @@ The harness refuses an agent pull request that touches any of these (check HX-BO
 - `**/.trivyignore`
 - `**/conftest.py`
 - `**/*.startupsmoketests/**`
+- `**/.dockerignore`
+- `**/*.dockerignore`
+- `**/estate.yml`
 
 ### Pull requests
 
