@@ -7,6 +7,7 @@ namespace HarnessSample.Web.Controllers;
 [AbpMvcAuthorize]
 public class AboutController : HarnessSampleControllerBase
 {
+    [HttpGet]
     public ActionResult Index()
     {
         return View();
